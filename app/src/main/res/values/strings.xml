@@ -1,0 +1,59 @@
+<resources>
+    <string name="app_name">Body Composition</string>
+    <string name="title_measurements">Антропометрические измерения</string>
+    <string name="title_results">Результаты оценки</string>
+
+    <!-- Основные данные -->
+    <string name="basic_info">Основные данные</string>
+    <string name="name">Имя</string>
+    <string name="gender">Пол</string>
+    <string name="male">Мужчина</string>
+    <string name="female">Женщина</string>
+    <string name="age">Возраст (лет)</string>
+    <string name="height">Рост (см)</string>
+    <string name="weight">Вес (кг)</string>
+
+    <!-- Жировые складки -->
+    <string name="skinfolds">Измерение жировых складок (мм)</string>
+    <string name="skinfold_chest">Грудь</string>
+    <string name="skinfold_abdominal">Живот</string>
+    <string name="skinfold_thigh">Бедро</string>
+    <string name="skinfold_triceps">Трицепс</string>
+    <string name="skinfold_subscapular">Под лопаткой</string>
+    <string name="skinfold_suprailiac">Над подвздошной</string>
+    <string name="skinfold_midaxillary">Подмышечная</string>
+    <string name="skinfold_calf">Голень (только для мужчин)</string>
+
+    <!-- Окружности -->
+    <string name="circumferences">Измерение окружностей (см)</string>
+    <string name="circumference_arm">Плечо</string>
+    <string name="circumference_forearm">Предплечье</string>
+    <string name="circumference_thigh">Бедро</string>
+    <string name="circumference_calf">Голень</string>
+
+    <!-- Диаметры -->
+    <string name="diameters">Измерение диаметров (см)</string>
+    <string name="diameter_arm">Диаметр плеча</string>
+    <string name="diameter_forearm">Диаметр предплечья</string>
+    <string name="diameter_thigh">Диаметр бедра</string>
+    <string name="diameter_calf">Диаметр голени</string>
+
+    <string name="calculate">Рассчитать состав тела</string>
+    <string name="new_calculation">Сделать новый расчет</string>
+
+    <!-- Результаты -->
+    <string name="fat_mass">Жировая масса</string>
+    <string name="muscle_mass">Мышечная масса</string>
+    <string name="bone_mass">Костная масса</string>
+    <string name="remaining">Остальные компоненты</string>
+    <string name="bmi">Индекс массы тела</string>
+
+    <!-- Ошибки -->
+    <string name="error_fill_fields">Пожалуйста, заполните все обязательные поля</string>
+    <string name="error_invalid_value">Введите корректное значение</string>
+
+    <string name="history">История</string>
+    <string name="clear_history">Очистить историю</string>
+    <string name="no_history">Нет сохраненных измерений</string>
+    <string name="start_new_measurement">Начните новое измерение, чтобы увидеть историю</string>
+</resources>
