@@ -19,8 +19,6 @@ public class InstructionsActivity extends AppCompatActivity {
 
     private ExpandableListView expandableListView;
     private MaterialButton btnStartMeasurements;
-    private InstructionsAdapter adapter;
-
     private List<String> listGroupTitles;
     private Map<String, List<String>> listChildDetails;
 
@@ -47,8 +45,9 @@ public class InstructionsActivity extends AppCompatActivity {
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle("Инструкция по измерениям");
+            getSupportActionBar().setTitle(R.string.measurement_guide_title);
         }
+        toolbar.setNavigationContentDescription(R.string.measurement_guide_back);
         toolbar.setNavigationOnClickListener(v -> finish());
     }
 
@@ -68,7 +67,7 @@ public class InstructionsActivity extends AppCompatActivity {
         listChildDetails = new HashMap<>();
 
         // Общие требования к измерениям
-        listGroupTitles.add("Общие требования к измерениям");
+        listGroupTitles.add(getString(R.string.measurement_group_preparation));
         List<String> generalRequirements = new ArrayList<>();
         generalRequirements.add("Измерения должны проводиться специальным выверенным инструментарием: антропометром, толстотным циркулем, сантиметровой лентой, калипером, медицинскими весами.");
         generalRequirements.add("Испытуемый должен быть обнажен до плавок, босиком. Температура в помещении должна быть не ниже 18 градусов Цельсия.");
@@ -79,7 +78,7 @@ public class InstructionsActivity extends AppCompatActivity {
         listChildDetails.put(listGroupTitles.get(0), generalRequirements);
 
         // Измерение жировых складок
-        listGroupTitles.add("Измерение жировых складок");
+        listGroupTitles.add(getString(R.string.measurement_group_skinfolds));
         List<String> skinfolds = new ArrayList<>();
         skinfolds.add("ОБЩАЯ ТЕХНИКА ИЗМЕРЕНИЯ:\n\nДвумя пальцами левой руки захватите участок кожи и оттяните складку высотой не более 1 сантиметра. Складка должна захватываться строго вертикально. Наложите калипер на образовавшуюся складку и зафиксируйте толщину складки в миллиметрах. Каждое измерение рекомендуется проводить 2-3 раза и брать среднее значение.");
         skinfolds.add("1. ЖИРОВАЯ СКЛАДКА НА ГРУДИ:\n\nИзмеряется у мужчин на уровне соска между передней и подмышечной линиями. У женщин измеряется на середине расстояния между подмышечной впадиной и соском.");
@@ -93,7 +92,7 @@ public class InstructionsActivity extends AppCompatActivity {
         listChildDetails.put(listGroupTitles.get(1), skinfolds);
 
         // Измерение окружностей
-        listGroupTitles.add("Измерение окружностей тела");
+        listGroupTitles.add(getString(R.string.measurement_group_circumferences));
         List<String> circumferences = new ArrayList<>();
         circumferences.add("ОБЩАЯ ТЕХНИКА ИЗМЕРЕНИЯ:\n\nСантиметровая лента должна прилегать плотно к измеряемой части тела, но без вдавливания в кожу. Лента располагается строго горизонтально. Измерения проводятся при расслабленных мышцах, если не указано иное.");
         circumferences.add("1. ОКРУЖНОСТЬ ПЛЕЧА:\n\nИзмеряется в месте наибольшего развития мышц плеча. Рука должна быть расслаблена и свободно опущена вдоль туловища.");
@@ -103,7 +102,7 @@ public class InstructionsActivity extends AppCompatActivity {
         listChildDetails.put(listGroupTitles.get(2), circumferences);
 
         // Измерение диаметров
-        listGroupTitles.add("Измерение диаметров (толстотным циркулем)");
+        listGroupTitles.add(getString(R.string.measurement_group_diameters));
         List<String> diameters = new ArrayList<>();
         diameters.add("ОБЩАЯ ТЕХНИКА ИЗМЕРЕНИЯ:\n\nВозьмите ножки циркуля между указательным и большим пальцами. Кончиками средних пальцев найдите соответствующие анатомические ориентиры и под контролем пальцев плотно прижмите к ним концевые утолщения циркуля. Снимите показания по шкале с точностью до 0,5 сантиметра.");
         diameters.add("1. ДИАМЕТР ДИСТАЛЬНОГО ЭПИФИЗА ПЛЕЧА:\n\nИзмерьте расстояние между наружным и внутренним надмыщелками плечевой кости в области локтевого сустава. Это наиболее выступающие костные точки по бокам локтя.");
@@ -112,8 +111,8 @@ public class InstructionsActivity extends AppCompatActivity {
         diameters.add("4. ДИАМЕТР ДИСТАЛЬНОГО ЭПИФИЗА ГОЛЕНИ:\n\nИзмерьте расстояние между внутренней и наружной лодыжками голени в области голеностопного сустава. Это костные выступы по бокам щиколотки.");
         listChildDetails.put(listGroupTitles.get(3), diameters);
 
-        // сновные антропометрические данные
-        listGroupTitles.add("Основные антропометрические данные");
+        // Основные антропометрические данные
+        listGroupTitles.add(getString(R.string.measurement_group_height_weight_age));
         List<String> basicData = new ArrayList<>();
         basicData.add("ИЗМЕРЕНИЕ РОСТА:\n\nРост измеряется с помощью ростомера или антропометра. Испытуемый стоит в правильной антропометрической стойке босиком на жесткой площадке. Планка ростомера опускается до соприкосновения с верхушечной точкой головы. Результат фиксируется в сантиметрах.");
         basicData.add("ИЗМЕРЕНИЕ ВЕСА:\n\nВзвешивание проводится на медицинских весах. Перед взвешиванием весы необходимо откалибровать (установить на ноль). Испытуемый стоит неподвижно в центре платформы. Результат фиксируется в килограммах с точностью до 0,1 кг.");
@@ -121,7 +120,7 @@ public class InstructionsActivity extends AppCompatActivity {
         listChildDetails.put(listGroupTitles.get(4), basicData);
 
         // Полезные советы
-        listGroupTitles.add("Полезные советы");
+        listGroupTitles.add(getString(R.string.measurement_group_tips));
         List<String> tips = new ArrayList<>();
         tips.add("Для получения наиболее точных результатов рекомендуется проводить каждое измерение 2-3 раза и брать среднее арифметическое значение.");
         tips.add("Все измерения на правой и левой сторонах тела могут отличаться. В протокол рекомендуется записывать измерения правой стороны, если нет специальных указаний.");
@@ -132,12 +131,7 @@ public class InstructionsActivity extends AppCompatActivity {
     }
 
     private void setupExpandableList() {
-        adapter = new InstructionsAdapter(this, listGroupTitles, listChildDetails);
-        expandableListView.setAdapter(adapter);
-
-        for (int i = 0; i < listGroupTitles.size(); i++) {
-            expandableListView.expandGroup(i);
-        }
+        expandableListView.setAdapter(new InstructionsAdapter(this, listGroupTitles, listChildDetails));
     }
 
     private void setupButton() {

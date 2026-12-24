@@ -1,0 +1,15 @@
+<resources>
+    <string name="welcome_summary">Оцените состав тела по ручным замерам и сохраняйте результаты, чтобы отслеживать изменения.</string>
+    <string name="welcome_start">Начать анализ</string>
+    <string name="welcome_history">История измерений</string>
+    <string name="measurement_guide_title">Инструкция по измерениям</string>
+    <string name="measurement_guide_equipment">Подготовьте калипер, сантиметровую ленту, толстотный циркуль и весы.</string>
+    <string name="measurement_guide_start">Начать измерения</string>
+    <string name="measurement_guide_back">Назад</string>
+    <string name="measurement_group_preparation">Подготовка</string>
+    <string name="measurement_group_skinfolds">Кожные складки · мм</string>
+    <string name="measurement_group_circumferences">Окружности · см</string>
+    <string name="measurement_group_diameters">Диаметры · см</string>
+    <string name="measurement_group_height_weight_age">Рост, вес и возраст</string>
+    <string name="measurement_group_tips">Советы по замерам</string>
+</resources>

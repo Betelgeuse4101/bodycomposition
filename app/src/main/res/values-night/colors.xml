@@ -1,0 +1,15 @@
+<resources>
+    <color name="primary">#8BDACA</color>
+    <color name="primary_dark">#0E655B</color>
+    <color name="accent">#A5DFBC</color>
+    <color name="background">#101D1B</color>
+    <color name="surface">#192825</color>
+    <color name="error">#FFB4AB</color>
+    <color name="text_primary">#E3F0ED</color>
+    <color name="text_secondary">#ADBFBA</color>
+    <color name="card_background">#192825</color>
+    <color name="divider">#404F4A</color>
+    <color name="progress_fat">#FFB4AB</color>
+    <color name="progress_muscle">#8BDACA</color>
+    <color name="progress_bone">#E0C1EF</color>
+</resources>

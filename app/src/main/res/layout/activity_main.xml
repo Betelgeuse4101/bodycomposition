@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/measurementScroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
+    android:clipToPadding="false"
     android:fillViewport="true">
 
     <LinearLayout
@@ -39,7 +41,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Введите антропометрические данные"
+                    android:text="@string/measurement_decimal_hint"
                     android:textColor="@android:color/white"
                     android:textSize="14sp" />
             </LinearLayout>
@@ -49,14 +51,14 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnInstructions"
             android:layout_width="match_parent"
-            android:layout_height="48dp"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
             android:layout_marginBottom="16dp"
-            android:text="📖 Как правильно проводить измерения?"
+            android:text="@string/measurement_instructions"
             android:textAllCaps="false"
             android:textSize="14sp"
             app:cornerRadius="12dp"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-            android:icon="@android:drawable/ic_menu_help" />
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
 
         <!-- Основные данные -->
         <com.google.android.material.card.MaterialCardView
@@ -105,6 +107,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/gender"
+                    android:labelFor="@id/rgGender"
                     android:layout_marginBottom="8dp" />
 
                 <RadioGroup
@@ -116,17 +119,31 @@
 
                     <RadioButton
                         android:id="@+id/rbMale"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="@string/male"
-                        android:layout_marginEnd="24dp" />
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        android:minHeight="48dp"
+                        android:text="@string/male" />
 
                     <RadioButton
                         android:id="@+id/rbFemale"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="48dp"
                         android:text="@string/female" />
                 </RadioGroup>
+
+                <TextView
+                    android:id="@+id/tvGenderError"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:text="@string/measurement_error_gender"
+                    android:textColor="@color/error"
+                    android:visibility="gone" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
@@ -204,7 +221,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:suffixText="@string/measurement_unit_mm">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etSkinfoldChest"
@@ -218,7 +236,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:suffixText="@string/measurement_unit_mm">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etSkinfoldAbdominal"
@@ -232,7 +251,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:suffixText="@string/measurement_unit_mm">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etSkinfoldThigh"
@@ -246,7 +266,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:suffixText="@string/measurement_unit_mm">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etSkinfoldTriceps"
@@ -260,7 +281,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:suffixText="@string/measurement_unit_mm">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etSkinfoldSubscapular"
@@ -274,7 +296,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:suffixText="@string/measurement_unit_mm">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etSkinfoldSuprailiac"
@@ -288,7 +311,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:suffixText="@string/measurement_unit_mm">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etSkinfoldMidaxillary"
@@ -302,7 +326,8 @@
                     android:id="@+id/layoutSkinfoldCalf"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:suffixText="@string/measurement_unit_mm">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etSkinfoldCalf"
@@ -347,7 +372,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:suffixText="@string/measurement_unit_cm">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etCircumferenceArm"
@@ -361,7 +387,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:suffixText="@string/measurement_unit_cm">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etCircumferenceForearm"
@@ -375,7 +402,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:suffixText="@string/measurement_unit_cm">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etCircumferenceThigh"
@@ -388,7 +416,8 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:suffixText="@string/measurement_unit_cm">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etCircumferenceCalf"
@@ -433,7 +462,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:suffixText="@string/measurement_unit_cm">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etDiameterArm"
@@ -447,7 +477,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:suffixText="@string/measurement_unit_cm">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etDiameterForearm"
@@ -461,7 +492,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:suffixText="@string/measurement_unit_cm">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etDiameterThigh"
@@ -474,7 +506,8 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:suffixText="@string/measurement_unit_cm">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etDiameterCalf"
@@ -486,7 +519,26 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Кнопки - ИСПРАВЛЕНО: добавлена кнопка btnHistory -->
+        <TextView
+            android:id="@+id/tvError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:accessibilityLiveRegion="polite"
+            android:textColor="@color/error"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCalculate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:minHeight="48dp"
+            android:text="@string/calculate"
+            android:textAllCaps="false"
+            android:textSize="14sp"
+            app:cornerRadius="12dp" />
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -494,25 +546,13 @@
             android:layout_marginBottom="16dp">
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnCalculate"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginEnd="6dp"
-                android:text="@string/calculate"
-                android:textAllCaps="false"
-                android:textSize="14sp"
-                android:padding="12dp"
-                app:cornerRadius="12dp" />
-
-            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnHistory"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:layout_marginStart="3dp"
-                android:layout_marginEnd="3dp"
-                android:text="История"
+                android:layout_marginEnd="4dp"
+                android:minHeight="48dp"
+                android:text="@string/history"
                 android:textAllCaps="false"
                 android:textSize="14sp"
                 android:padding="12dp"
@@ -524,23 +564,15 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:layout_marginStart="6dp"
-                android:text="Очистить"
+                android:layout_marginStart="4dp"
+                android:minHeight="48dp"
+                android:text="@string/measurement_clear"
                 android:textAllCaps="false"
                 android:textSize="14sp"
                 android:padding="12dp"
                 app:cornerRadius="12dp"
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
         </LinearLayout>
-
-        <TextView
-            android:id="@+id/tvError"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:gravity="center"
-            android:textColor="@color/error"
-            android:visibility="gone" />
 
     </LinearLayout>
 </ScrollView>

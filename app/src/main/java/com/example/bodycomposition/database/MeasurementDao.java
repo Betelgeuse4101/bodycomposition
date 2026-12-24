@@ -11,7 +11,10 @@ public interface MeasurementDao {
     @Insert
     long insert(MeasurementEntity measurement);
 
-    @Query("SELECT * FROM measurements ORDER BY timestamp DESC")
+    @Query("SELECT id FROM measurements WHERE jsonData = :saveKey LIMIT 1")
+    Long findSavedAttempt(String saveKey);
+
+    @Query("SELECT * FROM measurements ORDER BY timestamp DESC, id DESC")
     List<MeasurementEntity> getAllMeasurements();
 
     @Query("SELECT * FROM measurements WHERE id = :id")

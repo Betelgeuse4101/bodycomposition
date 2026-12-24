@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="measurement_decimal_hint">Для дробных значений используйте запятую или точку.</string>
+    <string name="measurement_instructions">Как проводить измерения</string>
+    <string name="measurement_clear">Очистить</string>
+    <string name="measurement_unit_mm">мм</string>
+    <string name="measurement_unit_cm">см</string>
+
+    <string name="measurement_error_name">Введите имя.</string>
+    <string name="measurement_error_gender">Выберите пол.</string>
+    <string name="measurement_error_age">Введите целое число больше нуля.</string>
+    <string name="measurement_error_number">Введите число больше нуля.</string>
+    <string name="measurement_error_inconsistent">Не удалось рассчитать состав тела. Проверьте вес, остальные замеры и их единицы.</string>
+</resources>

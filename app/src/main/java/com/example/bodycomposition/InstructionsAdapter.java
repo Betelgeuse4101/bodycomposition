@@ -12,13 +12,11 @@ import java.util.Map;
 
 public class InstructionsAdapter extends BaseExpandableListAdapter {
 
-    private Context context;
-    private List<String> groupTitles;
-    private Map<String, List<String>> childDetails;
-    private LayoutInflater inflater;
+    private final List<String> groupTitles;
+    private final Map<String, List<String>> childDetails;
+    private final LayoutInflater inflater;
 
     public InstructionsAdapter(Context context, List<String> groupTitles, Map<String, List<String>> childDetails) {
-        this.context = context;
         this.groupTitles = groupTitles;
         this.childDetails = childDetails;
         this.inflater = LayoutInflater.from(context);
@@ -67,6 +65,8 @@ public class InstructionsAdapter extends BaseExpandableListAdapter {
 
         TextView tvGroupTitle = convertView.findViewById(R.id.tvGroupTitle);
         tvGroupTitle.setText(groupTitles.get(groupPosition));
+        View indicator = convertView.findViewById(R.id.ivGroupIndicator);
+        indicator.setRotation(isExpanded ? 180 : 0);
 
         return convertView;
     }

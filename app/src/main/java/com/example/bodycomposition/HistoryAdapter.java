@@ -10,15 +10,14 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.bodycomposition.database.MeasurementEntity;
 
-import java.text.SimpleDateFormat;
+import java.text.DateFormat;
 import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 
 public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.ViewHolder> {
 
-    private List<MeasurementEntity> measurements;
-    private OnItemClickListener listener;
+    private final List<MeasurementEntity> measurements;
+    private final OnItemClickListener listener;
 
     public interface OnItemClickListener {
         void onItemClick(MeasurementEntity measurement);
@@ -41,17 +40,11 @@ public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.ViewHold
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         MeasurementEntity item = measurements.get(position);
 
-        SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault());
-        String dateStr = sdf.format(new Date(item.getTimestamp()));
-
-        String genderText = item.getGender().equals("M") ? "Мужчина" : "Женщина";
-
-        holder.tvDate.setText(dateStr);
-        holder.tvName.setText(item.getName() + ", " + item.getAge() + " лет • " + genderText);
-        holder.tvBMI.setText(String.format("ИМТ: %.1f", item.getBmi()));
-        holder.tvFat.setText(String.format("Жир: %.1f%%", item.getFatPercentage()));
-        holder.tvMuscle.setText(String.format("Мышцы: %.1f%%", item.getMusclePercentage()));
-        holder.tvBone.setText(String.format("Кости: %.1f%%", item.getBonePercentage()));
+        DateFormat dateFormat = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT);
+        holder.tvDate.setText(dateFormat.format(new Date(item.getTimestamp())));
+        holder.tvName.setText(item.getName());
+        holder.tvMetrics.setText(holder.itemView.getResources().getString(R.string.history_metrics,
+                item.getBmi(), item.getFatPercentage(), item.getMusclePercentage()));
 
         holder.itemView.setOnClickListener(v -> listener.onItemClick(item));
     }
@@ -62,16 +55,15 @@ public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.ViewHold
     }
 
     static class ViewHolder extends RecyclerView.ViewHolder {
-        TextView tvDate, tvName, tvBMI, tvFat, tvMuscle, tvBone;
+        final TextView tvDate;
+        final TextView tvName;
+        final TextView tvMetrics;
 
         ViewHolder(View itemView) {
             super(itemView);
             tvDate = itemView.findViewById(R.id.tvDate);
             tvName = itemView.findViewById(R.id.tvName);
-            tvBMI = itemView.findViewById(R.id.tvBMI);
-            tvFat = itemView.findViewById(R.id.tvFat);
-            tvMuscle = itemView.findViewById(R.id.tvMuscle);
-            tvBone = itemView.findViewById(R.id.tvBone);
+            tvMetrics = itemView.findViewById(R.id.history_metrics);
         }
     }
 }

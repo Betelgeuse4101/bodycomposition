@@ -1,20 +1,31 @@
 package com.example.bodycomposition;
 
 import android.content.Intent;
+import android.graphics.Rect;
 import android.os.Bundle;
-import android.text.TextUtils;
+import android.text.Editable;
+import android.text.InputType;
+import android.text.TextWatcher;
+import android.text.method.TextKeyListener;
 import android.view.View;
-import android.widget.RadioButton;
+import android.view.ViewParent;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 
 import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import com.example.bodycomposition.models.BodyComposition;
-import com.google.android.material.button.MaterialButton;
+import com.example.bodycomposition.utils.Calculations;
+import com.example.bodycomposition.utils.MeasurementInput;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
+
+import java.util.function.Function;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -24,19 +35,33 @@ public class MainActivity extends AppCompatActivity {
     private TextInputEditText etCircumferenceArm, etCircumferenceForearm, etCircumferenceThigh, etCircumferenceCalf;
     private TextInputEditText etDiameterArm, etDiameterForearm, etDiameterThigh, etDiameterCalf;
     private RadioGroup rgGender;
-    private MaterialButton btnCalculate, btnInstructions, btnClear, btnHistory;
     private TextView tvError;
+    private TextView tvGenderError;
     private TextInputLayout layoutSkinfoldCalf;
+    private TextInputLayout fieldWithError;
+    private TextInputEditText[] measurementFields;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        applyWindowInsets();
         initViews();
+        setupInputFields();
         setupGenderListener();
         setupButtons();
         setupBackPressedCallback();
+    }
+
+    private void applyWindowInsets() {
+        View scrollView = findViewById(R.id.measurementScroll);
+        ViewCompat.setOnApplyWindowInsetsListener(scrollView, (view, windowInsets) -> {
+            Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
+            view.setPadding(insets.left, insets.top, insets.right, insets.bottom);
+            return windowInsets;
+        });
     }
 
     private void setupBackPressedCallback() {
@@ -76,16 +101,52 @@ public class MainActivity extends AppCompatActivity {
         etDiameterCalf = findViewById(R.id.etDiameterCalf);
 
         rgGender = findViewById(R.id.rgGender);
-        btnCalculate = findViewById(R.id.btnCalculate);
-        btnInstructions = findViewById(R.id.btnInstructions);
-        btnClear = findViewById(R.id.btnClear);
-        btnHistory = findViewById(R.id.btnHistory);
         tvError = findViewById(R.id.tvError);
+        tvGenderError = findViewById(R.id.tvGenderError);
         layoutSkinfoldCalf = findViewById(R.id.layoutSkinfoldCalf);
+        measurementFields = new TextInputEditText[]{
+                etHeight, etWeight,
+                etSkinfoldChest, etSkinfoldAbdominal, etSkinfoldThigh, etSkinfoldTriceps,
+                etSkinfoldSubscapular, etSkinfoldSuprailiac, etSkinfoldMidaxillary, etSkinfoldCalf,
+                etCircumferenceArm, etCircumferenceForearm, etCircumferenceThigh, etCircumferenceCalf,
+                etDiameterArm, etDiameterForearm, etDiameterThigh, etDiameterCalf
+        };
+    }
+
+    private void setupInputFields() {
+        TextWatcher clearInputErrors = new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence text, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence text, int start, int before, int count) {
+                clearFieldAndCalculationErrors();
+            }
+
+            @Override
+            public void afterTextChanged(Editable text) {
+            }
+        };
+        etName.addTextChangedListener(clearInputErrors);
+        setNumericKeyboard(etAge, InputType.TYPE_CLASS_NUMBER);
+        etAge.addTextChangedListener(clearInputErrors);
+        for (TextInputEditText field : measurementFields) {
+            setNumericKeyboard(field, InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+            field.addTextChangedListener(clearInputErrors);
+        }
+    }
+
+    private void setNumericKeyboard(TextInputEditText field, int inputType) {
+        // Keep pasted text intact so validation can report errors instead of dropping characters.
+        field.setKeyListener(TextKeyListener.getInstance());
+        field.setRawInputType(inputType);
     }
 
     private void setupGenderListener() {
         rgGender.setOnCheckedChangeListener((group, checkedId) -> {
+            tvGenderError.setVisibility(View.GONE);
+            clearFieldAndCalculationErrors();
             if (checkedId == R.id.rbFemale) {
                 layoutSkinfoldCalf.setVisibility(View.GONE);
                 etSkinfoldCalf.setText("");
@@ -96,163 +157,149 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setupButtons() {
-        btnCalculate.setOnClickListener(v -> {
-            if (validateInputs()) {
-                try {
-                    BodyComposition data = createBodyCompositionFromInputs();
-                    Intent intent = new Intent(MainActivity.this, ResultsActivity.class);
-                    intent.putExtra("body_composition", data);
-                    startActivity(intent);
-                    overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
-                } catch (NumberFormatException e) {
-                    showError("Пожалуйста, введите корректные числовые значения");
-                }
-            }
-        });
-
-        btnInstructions.setOnClickListener(v -> {
+        findViewById(R.id.btnCalculate).setOnClickListener(v -> calculate());
+        findViewById(R.id.btnInstructions).setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, InstructionsActivity.class);
             startActivity(intent);
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
         });
 
-        btnClear.setOnClickListener(v -> clearAllFields());
+        findViewById(R.id.btnClear).setOnClickListener(v -> clearAllFields());
 
-        btnHistory.setOnClickListener(v -> {
+        findViewById(R.id.btnHistory).setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, HistoryActivity.class);
             startActivity(intent);
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
         });
     }
 
+    private void calculate() {
+        clearFieldAndCalculationErrors();
+        BodyComposition data;
+        try {
+            String name = readField(etName, MeasurementInput::name, R.string.measurement_error_name);
+            int genderSelection = rgGender.getCheckedRadioButtonId();
+            if (genderSelection != R.id.rbMale && genderSelection != R.id.rbFemale) {
+                tvGenderError.setVisibility(View.VISIBLE);
+                findViewById(R.id.rbMale).requestFocus();
+                scrollIntoView(tvGenderError);
+                return;
+            }
+            data = createBodyCompositionFromInputs(name, genderSelection == R.id.rbMale);
+        } catch (InvalidFieldException error) {
+            showFieldError(error.field, error.messageId);
+            return;
+        }
+
+        try {
+            Calculations.calculateAllComponents(data);
+        } catch (IllegalArgumentException invalidMeasurements) {
+            tvError.setText(R.string.measurement_error_inconsistent);
+            tvError.setVisibility(View.VISIBLE);
+            scrollIntoView(tvError);
+            return;
+        }
+
+        Intent intent = new Intent(this, ResultsActivity.class);
+        intent.putExtra("body_composition", data);
+        startActivity(intent);
+        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+    }
+
     private void clearAllFields() {
         etName.setText("");
         etAge.setText("");
-        etHeight.setText("");
-        etWeight.setText("");
-
-        etSkinfoldChest.setText("");
-        etSkinfoldAbdominal.setText("");
-        etSkinfoldThigh.setText("");
-        etSkinfoldTriceps.setText("");
-        etSkinfoldSubscapular.setText("");
-        etSkinfoldSuprailiac.setText("");
-        etSkinfoldMidaxillary.setText("");
-        etSkinfoldCalf.setText("");
-
-        etCircumferenceArm.setText("");
-        etCircumferenceForearm.setText("");
-        etCircumferenceThigh.setText("");
-        etCircumferenceCalf.setText("");
-
-        etDiameterArm.setText("");
-        etDiameterForearm.setText("");
-        etDiameterThigh.setText("");
-        etDiameterCalf.setText("");
+        for (TextInputEditText field : measurementFields) {
+            field.setText("");
+        }
 
         rgGender.clearCheck();
-        tvError.setVisibility(View.GONE);
-
-        // Показываем поле для складки голени по умолчанию (для мужчин)
+        tvGenderError.setVisibility(View.GONE);
+        clearFieldAndCalculationErrors();
         layoutSkinfoldCalf.setVisibility(View.VISIBLE);
     }
 
-    private boolean validateInputs() {
-        String error = null;
+    private BodyComposition createBodyCompositionFromInputs(String name, boolean male) {
+        int age = readField(etAge, MeasurementInput::age, R.string.measurement_error_age);
+        double height = readMeasurement(etHeight);
+        double weight = readMeasurement(etWeight);
 
-        if (TextUtils.isEmpty(etName.getText())) {
-            error = "Пожалуйста, введите имя";
-        } else if (rgGender.getCheckedRadioButtonId() == -1) {
-            error = "Пожалуйста, выберите пол";
-        } else if (TextUtils.isEmpty(etAge.getText())) {
-            error = "Пожалуйста, введите возраст";
-        } else if (TextUtils.isEmpty(etHeight.getText())) {
-            error = "Пожалуйста, введите рост";
-        } else if (TextUtils.isEmpty(etWeight.getText())) {
-            error = "Пожалуйста, введите вес";
-        } else if (TextUtils.isEmpty(etSkinfoldChest.getText())) {
-            error = "Пожалуйста, введите складку на груди";
-        } else if (TextUtils.isEmpty(etSkinfoldAbdominal.getText())) {
-            error = "Пожалуйста, введите складку на животе";
-        } else if (TextUtils.isEmpty(etSkinfoldThigh.getText())) {
-            error = "Пожалуйста, введите складку на бедре";
-        } else if (TextUtils.isEmpty(etSkinfoldTriceps.getText())) {
-            error = "Пожалуйста, введите складку на трицепсе";
-        } else if (TextUtils.isEmpty(etSkinfoldSubscapular.getText())) {
-            error = "Пожалуйста, введите подлопаточную складку";
-        } else if (TextUtils.isEmpty(etSkinfoldSuprailiac.getText())) {
-            error = "Пожалуйста, введите надподвздошную складку";
-        } else if (TextUtils.isEmpty(etSkinfoldMidaxillary.getText())) {
-            error = "Пожалуйста, введите подмышечную складку";
-        } else if (rgGender.getCheckedRadioButtonId() == R.id.rbMale &&
-                TextUtils.isEmpty(etSkinfoldCalf.getText())) {
-            error = "Пожалуйста, введите складку на голени";
-        } else if (TextUtils.isEmpty(etCircumferenceArm.getText())) {
-            error = "Пожалуйста, введите окружность плеча";
-        } else if (TextUtils.isEmpty(etCircumferenceForearm.getText())) {
-            error = "Пожалуйста, введите окружность предплечья";
-        } else if (TextUtils.isEmpty(etCircumferenceThigh.getText())) {
-            error = "Пожалуйста, введите окружность бедра";
-        } else if (TextUtils.isEmpty(etCircumferenceCalf.getText())) {
-            error = "Пожалуйста, введите окружность голени";
-        } else if (TextUtils.isEmpty(etDiameterArm.getText())) {
-            error = "Пожалуйста, введите диаметр плеча";
-        } else if (TextUtils.isEmpty(etDiameterForearm.getText())) {
-            error = "Пожалуйста, введите диаметр предплечья";
-        } else if (TextUtils.isEmpty(etDiameterThigh.getText())) {
-            error = "Пожалуйста, введите диаметр бедра";
-        } else if (TextUtils.isEmpty(etDiameterCalf.getText())) {
-            error = "Пожалуйста, введите диаметр голени";
-        }
+        double skinfoldChest = readMeasurement(etSkinfoldChest);
+        double skinfoldAbdominal = readMeasurement(etSkinfoldAbdominal);
+        double skinfoldThigh = readMeasurement(etSkinfoldThigh);
+        double skinfoldTriceps = readMeasurement(etSkinfoldTriceps);
+        double skinfoldSubscapular = readMeasurement(etSkinfoldSubscapular);
+        double skinfoldSuprailiac = readMeasurement(etSkinfoldSuprailiac);
+        double skinfoldMidaxillary = readMeasurement(etSkinfoldMidaxillary);
+        double skinfoldCalf = male ? readMeasurement(etSkinfoldCalf) : 0;
 
-        if (error != null) {
-            showError(error);
-            return false;
-        }
+        double circumferenceArm = readMeasurement(etCircumferenceArm);
+        double circumferenceForearm = readMeasurement(etCircumferenceForearm);
+        double circumferenceThigh = readMeasurement(etCircumferenceThigh);
+        double circumferenceCalf = readMeasurement(etCircumferenceCalf);
 
-        tvError.setVisibility(View.GONE);
-        return true;
-    }
+        double diameterArm = readMeasurement(etDiameterArm);
+        double diameterForearm = readMeasurement(etDiameterForearm);
+        double diameterThigh = readMeasurement(etDiameterThigh);
+        double diameterCalf = readMeasurement(etDiameterCalf);
 
-    private BodyComposition createBodyCompositionFromInputs() {
-        String name = etName.getText().toString();
-        String gender = rgGender.getCheckedRadioButtonId() == R.id.rbMale ? "M" : "F";
-        int age = Integer.parseInt(etAge.getText().toString());
-        double height = Double.parseDouble(etHeight.getText().toString());
-        double weight = Double.parseDouble(etWeight.getText().toString());
-
-        double skinfoldChest = Double.parseDouble(etSkinfoldChest.getText().toString());
-        double skinfoldAbdominal = Double.parseDouble(etSkinfoldAbdominal.getText().toString());
-        double skinfoldThigh = Double.parseDouble(etSkinfoldThigh.getText().toString());
-        double skinfoldTriceps = Double.parseDouble(etSkinfoldTriceps.getText().toString());
-        double skinfoldSubscapular = Double.parseDouble(etSkinfoldSubscapular.getText().toString());
-        double skinfoldSuprailiac = Double.parseDouble(etSkinfoldSuprailiac.getText().toString());
-        double skinfoldMidaxillary = Double.parseDouble(etSkinfoldMidaxillary.getText().toString());
-
-        double skinfoldCalf = 0;
-        if (gender.equals("M") && !TextUtils.isEmpty(etSkinfoldCalf.getText())) {
-            skinfoldCalf = Double.parseDouble(etSkinfoldCalf.getText().toString());
-        }
-
-        double circumferenceArm = Double.parseDouble(etCircumferenceArm.getText().toString());
-        double circumferenceForearm = Double.parseDouble(etCircumferenceForearm.getText().toString());
-        double circumferenceThigh = Double.parseDouble(etCircumferenceThigh.getText().toString());
-        double circumferenceCalf = Double.parseDouble(etCircumferenceCalf.getText().toString());
-
-        double diameterArm = Double.parseDouble(etDiameterArm.getText().toString());
-        double diameterForearm = Double.parseDouble(etDiameterForearm.getText().toString());
-        double diameterThigh = Double.parseDouble(etDiameterThigh.getText().toString());
-        double diameterCalf = Double.parseDouble(etDiameterCalf.getText().toString());
-
-        return new BodyComposition(name, gender, age, height, weight,
+        return new BodyComposition(name, male ? "M" : "F", age, height, weight,
                 skinfoldChest, skinfoldAbdominal, skinfoldThigh, skinfoldTriceps,
                 skinfoldSubscapular, skinfoldSuprailiac, skinfoldMidaxillary, skinfoldCalf,
                 circumferenceArm, circumferenceForearm, circumferenceThigh, circumferenceCalf,
                 diameterArm, diameterForearm, diameterThigh, diameterCalf);
     }
 
-    private void showError(String message) {
-        tvError.setText(message);
-        tvError.setVisibility(View.VISIBLE);
+    private double readMeasurement(TextInputEditText field) {
+        return readField(field, MeasurementInput::measurement, R.string.measurement_error_number);
+    }
+
+    private <T> T readField(TextInputEditText field, Function<CharSequence, T> parser,
+                            @StringRes int messageId) {
+        try {
+            return parser.apply(field.getText());
+        } catch (IllegalArgumentException invalidValue) {
+            throw new InvalidFieldException(field, messageId, invalidValue);
+        }
+    }
+
+    private void showFieldError(TextInputEditText field, @StringRes int messageId) {
+        ViewParent parent = field.getParent();
+        while (parent != null && !(parent instanceof TextInputLayout)) {
+            parent = parent.getParent();
+        }
+        if (parent instanceof TextInputLayout) {
+            fieldWithError = (TextInputLayout) parent;
+            fieldWithError.setError(getText(messageId));
+        } else {
+            field.setError(getText(messageId));
+        }
+        field.requestFocus();
+        scrollIntoView(fieldWithError != null ? fieldWithError : field);
+    }
+
+    private void scrollIntoView(View view) {
+        view.post(() -> view.requestRectangleOnScreen(new Rect(0, 0, view.getWidth(), view.getHeight())));
+    }
+
+    private void clearFieldAndCalculationErrors() {
+        if (fieldWithError != null) {
+            fieldWithError.setError(null);
+            fieldWithError = null;
+        }
+        tvError.setVisibility(View.GONE);
+    }
+
+    private static final class InvalidFieldException extends RuntimeException {
+        private static final long serialVersionUID = 1L;
+
+        private final TextInputEditText field;
+        private final int messageId;
+
+        private InvalidFieldException(TextInputEditText field, @StringRes int messageId, Throwable cause) {
+            super(cause);
+            this.field = field;
+            this.messageId = messageId;
+        }
     }
 }

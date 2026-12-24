@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screen_back">Назад</string>
+    <string name="result_heading">Состав тела</string>
+    <string name="result_bmi_label">Индекс массы тела</string>
+    <string name="result_name_age">%1$s · %2$d</string>
+    <string name="result_measurements">Рост %1$.1f см · вес %2$.1f кг</string>
+    <string name="result_bmi_value">%1$.2f</string>
+    <string name="result_mass_and_share">%1$.1f кг · %2$.1f%%</string>
+    <string name="result_density">%1$.3f г/см³</string>
+    <string name="result_percent">%1$.1f%%</string>
+    <string name="result_fat">Жировая масса</string>
+    <string name="result_muscle">Мышечная масса</string>
+    <string name="result_bone">Костная масса</string>
+    <string name="result_remaining">Остальная масса</string>
+    <string name="result_water">Вода</string>
+    <string name="result_density_label">Плотность тела</string>
+    <string name="result_method_note">Показатели рассчитаны по введённым замерам. Они приблизительные и предназначены для ознакомления.</string>
+    <string name="result_save">Сохранить измерение</string>
+    <string name="result_save_ready">Сохраните измерение, чтобы открыть его в истории.</string>
+    <string name="result_saving">Сохраняем измерение…</string>
+    <string name="result_saved">Измерение сохранено.</string>
+    <string name="result_save_failed">Измерение не сохранилось. Попробуйте ещё раз.</string>
+    <string name="result_unavailable">Расчёт недоступен. Проверьте замеры.</string>
+    <string name="result_back_form">Вернуться к замерам</string>
+    <string name="history_heading">История измерений</string>
+    <string name="history_detail">Сохранённое измерение</string>
+    <string name="history_loading">Загружаем измерения…</string>
+    <string name="history_empty">В истории пока пусто. Сохраните результат замеров, и он появится здесь.</string>
+    <string name="history_load_failed">Не удалось загрузить измерения.</string>
+    <string name="history_missing">Измерение не найдено.</string>
+    <string name="history_clear_failed">Не удалось удалить измерения.</string>
+    <string name="history_clear">Очистить историю</string>
+    <string name="history_clear_confirm">Все сохранённые измерения будут удалены с этого устройства.</string>
+    <string name="history_delete">Удалить</string>
+    <string name="history_retry">Повторить</string>
+    <string name="history_metrics">ИМТ %1$.2f · Жировая масса %2$.1f%% · Мышечная масса %3$.1f%%</string>
+</resources>

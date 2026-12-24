@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/history_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
@@ -9,56 +10,48 @@
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="@drawable/gradient_background"
-        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
-        app:popupTheme="@style/ThemeOverlay.AppCompat.Light" />
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
+        app:title="@string/history_heading"
+        app:titleTextColor="?attr/colorOnSurface" />
 
     <TextView
+        android:id="@+id/tvEmptyHistory"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        android:text="Все сохраненные измерения"
-        android:textColor="@color/text_secondary"
-        android:textSize="14sp" />
+        android:accessibilityLiveRegion="polite"
+        android:padding="24dp"
+        android:text="@string/history_loading"
+        android:textColor="?attr/colorOnSurface"
+        android:textSize="16sp" />
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/history_retry"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/history_retry"
+                android:textAllCaps="false"
+                android:visibility="gone" />
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvHistory"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:padding="8dp" />
+        android:clipToPadding="false"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp" />
 
-    <TextView
-        android:id="@+id/tvEmptyHistory"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:text="Нет сохраненных измерений\n\nНачните новое измерение, чтобы увидеть историю"
-        android:textColor="@color/text_secondary"
-        android:textSize="16sp"
-        android:visibility="gone" />
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/divider" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="16dp">
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnClearHistory"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:text="Очистить всю историю"
-            android:textAllCaps="false"
-            android:textSize="14sp"
-            app:cornerRadius="12dp"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
-    </LinearLayout>
-
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnClearHistory"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/history_clear"
+                android:textAllCaps="false"
+                android:layout_marginHorizontal="24dp"
+                android:layout_marginBottom="12dp"
+                android:visibility="gone" />
 </LinearLayout>
